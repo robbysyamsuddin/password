@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal PIN Pengawas Ujian CBT Kiosk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-4 flex justify-center items-start">
+
+  <div class="w-full max-w-lg bg-white rounded-2xl shadow-md overflow-hidden border border-slate-200 print-card">
+    
+    <!-- Header -->
+    <div class="bg-teal-700 text-white px-6 py-5 text-center">
+      <h1 class="text-xl font-bold tracking-tight">JADWAL PIN PENGAWAS UJIAN</h1>
+      <p class="text-teal-100 text-xs sm:text-sm mt-1">Sistem Keamanan Dinamis CBT Kiosk (Rotasi 5 Menit)</p>
+    </div>
+
+    <!-- Panduan Singkat -->
+    <div class="bg-amber-50 border-b border-amber-200 px-5 py-3.5 text-xs sm:text-sm text-amber-900">
+      <p class="font-semibold mb-1">Cara Penggunaan:</p>
+      <p class="leading-relaxed">Lihat <strong>menit pada jam saat ini</strong> (abaikan angka jamnya), klik tombol <strong>Tampilkan PIN</strong> atau klik langsung pada PIN yang dibutuhkan.</p>
+    </div>
+
+    <!-- Tabel Jadwal -->
+    <div class="p-4 sm:p-6">
+      <!-- Tombol Kontrol Global Hidden/Unhidden -->
+      <div class="flex justify-between items-center mb-3 no-print">
+        <span class="text-xs font-medium text-slate-500">Status PIN: <strong id="statusText" class="text-slate-700">Disembunyikan</strong></span>
+        <button id="toggleAllBtn" onclick="toggleAllPins()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer shadow-sm">
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="toggleAllText">Tampilkan Semua PIN</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-4 font-semibold">Rentang Menit</th>
+              <th class="py-3 px-4 font-semibold hidden sm:table-cell">Contoh Jam</th>
+              <th class="py-3 px-4 font-semibold text-right">PIN Pengawas</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 00 s.d. 04</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:00, 09:00</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="123456" class="pin-item font-mono font-bold text-base bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 05 s.d. 09</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:05, 09:05</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="233037" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 10 s.d. 14</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:10, 09:10</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="344048" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 15 s.d. 19</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:15, 09:15</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="455059" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 20 s.d. 24</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:20, 09:20</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="566060" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 25 s.d. 29</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:25, 09:25</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="123456" class="pin-item font-mono font-bold text-base bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 30 s.d. 34</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:30, 09:30</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="233037" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 35 s.d. 39</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:35, 09:35</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="344048" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 40 s.d. 44</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:40, 09:40</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="455059" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 45 s.d. 49</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:45, 09:45</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="566060" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 50 s.d. 54</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:50, 09:50</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="123456" class="pin-item font-mono font-bold text-base bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-800">Menit 55 s.d. 59</td>
+              <td class="py-3 px-4 text-slate-500 hidden sm:table-cell">08:55, 09:55</td>
+              <td class="py-3 px-4 text-right"><button type="button" onclick="toggleSinglePin(this)" data-pin="233037" class="pin-item font-mono font-bold text-base bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1 rounded-lg cursor-pointer select-none">••••••</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tombol Cetak (Sembunyi saat diprint) -->
+      <div class="mt-5 no-print">
+        <button onclick="prepareAndPrint()" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition cursor-pointer">
+          Cetak / Simpan PDF Jadwal
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-500 space-y-1">
+      <p>Siklus berputar otomatis setiap jam (menit ke-60 kembali ke 00).</p>
+      <p class="font-medium text-slate-600">Harap jaga kerahasiaan PIN dari pandangan peserta ujian.</p>
+    </div>
+
+  </div>
+
+  <script>
+    let allRevealed = false;
+
+    // Toggle tampil/sembunyi untuk satu baris PIN yang diklik
+    function toggleSinglePin(btn) {
+      const actualPin = btn.getAttribute('data-pin');
+      if (btn.textContent === '••••••') {
+        btn.textContent = actualPin;
+      } else {
+        btn.textContent = '••••••';
+      }
+    }
+
+    // Toggle tampil/sembunyi untuk seluruh PIN sekaligus
+    function toggleAllPins() {
+      allRevealed = !allRevealed;
+      const pinButtons = document.querySelectorAll('.pin-item');
+      const toggleText = document.getElementById('toggleAllText');
+      const statusText = document.getElementById('statusText');
+      const toggleBtn = document.getElementById('toggleAllBtn');
+
+      pinButtons.forEach((btn) => {
+        btn.textContent = allRevealed ? btn.getAttribute('data-pin') : '••••••';
+      });
+
+      if (allRevealed) {
+        toggleText.textContent = 'Sembunyikan Semua';
+        statusText.textContent = 'Ditampilkan';
+        toggleBtn.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+        toggleBtn.classList.add('bg-slate-700', 'hover:bg-slate-800');
+      } else {
+        toggleText.textContent = 'Tampilkan Semua PIN';
+        statusText.textContent = 'Disembunyikan';
+        toggleBtn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
+        toggleBtn.classList.add('bg-teal-600', 'hover:bg-teal-700');
+      }
+    }
+
+    // Otomatis tampilkan semua angka PIN saat dicetak agar tidak tercetak titik-titik
+    function prepareAndPrint() {
+      if (!allRevealed) {
+        toggleAllPins();
+      }
+      window.print();
+    }
+  </script>
+
+</body>
+</html>
